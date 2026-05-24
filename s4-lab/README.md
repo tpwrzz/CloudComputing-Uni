@@ -1,36 +1,3 @@
-![create bucket](l4-screenshots/image.png)
-![created private bucket](l4-screenshots/image-1.png)
-
-![create dir avatars on public bucket](l4-screenshots/image-2.png)
-![upload user1](l4-screenshots/image-3.png)
-
-### install and configure aws cli
-![config aws cli](l4-screenshots/image-4.png)
-![upload user2](l4-screenshots/image-5.png)
-![upload logo](l4-screenshots/image-6.png)
-![upload content in private](l4-screenshots/image-7.png)
-
-![open user1 png](l4-screenshots/image-8.png)
-
-![try open private activity log](l4-screenshots/image-9.png)
-
-![enable versioning public bucket](l4-screenshots/image-10.png)
-![enable versioning private bucke](l4-screenshots/image-11.png)
-
-![logo v1](l4-screenshots/image-12.png)
-![upload new logo](l4-screenshots/image-13.png)
-
-![versions of logo](l4-screenshots/image-14.png)
-
-![lifecycle for private bucket](l4-screenshots/image-15.png)
-
-![create web bucket](l4-screenshots/image-16.png)
-
-![create properties](l4-screenshots/image-17.png)
-
-![upload web files](l4-screenshots/image-18.png)
-![check web site](l4-screenshots/image-19.png)
-
 # Лабораторная работа №4. Облачное хранилище данных. Amazon S3
 
 ## Описание лабораторной работы
@@ -132,8 +99,7 @@ Block all public access — **включено**.
 Загружен файл `user1.jpg` из локальной папки `s3-lab/public/avatars/`.
 В разделе `Permissions` при загрузке выбрано `Grant public-read access`.
 
-![Загрузка user1.jpg](l4-screenshots/image-3.png)
-
+![Загрузка user1.jpg](l4-screenshots/image-1-1.png)
 **Чем отличается ключ (object key) от имени файла?**
 
 Имя файла — это просто локальное название файла на компьютере (`user1.jpg`).
@@ -259,25 +225,16 @@ aws s3 cp s3-lab/public/content/logo.png s3://cc-lab4-pub/content/logo.png --acl
 
 **Что такое Storage Class в Amazon S3 и зачем они нужны?**
 
-Storage Class — это уровень хранения объекта в S3, определяющий баланс между
-стоимостью хранения, стоимостью и скоростью доступа.
+Storage Class — это уровень хранения объекта в Amazon S3, который определяет баланс между стоимостью хранения, стоимостью доступа и скоростью получения данных.
 
-Основные классы:
+Основные классы хранения:
 
-| Storage Class | Назначение | Доступ |
-||||
-| Standard | Часто используемые данные | Мгновенный |
-| Standard-IA | Редко используемые, но нужные быстро | Мгновенный, дороже при обращении |
-| Glacier Instant Retrieval | Архив с быстрым доступом | Миллисекунды |
-| Glacier Deep Archive | Долгосрочный архив | 12–48 часов |
+- Standard — используется для часто запрашиваемых данных, обеспечивает мгновенный доступ.
+- Standard-IA — подходит для редко используемых данных, к которым всё ещё нужен быстрый доступ. Хранение дешевле, но обращения к данным стоят дороже.
+- Glacier Instant Retrieval — архивное хранение с быстрым доступом за миллисекунды.
+- Glacier Deep Archive — самый дешёвый вариант для долгосрочного архива, но восстановление данных занимает от 12 до 48 часов.
 
-Lifecycle-правила позволяют автоматически переводить объекты между классами
-по мере "старения" данных — не нужно делать это вручную. Для логов это особенно
-удобно: свежие логи хранятся в Standard для быстрого анализа, через месяц
-перемещаются в Standard-IA (дешевле), через год — в Glacier Deep Archive (очень дёшево),
-а через 5 лет удаляются автоматически.
-
-
+Lifecycle-правила позволяют автоматически перемещать объекты между классами хранения по мере старения данных. Это удобно для логов: новые логи можно хранить в Standard для быстрого анализа, через месяц переводить в Standard-IA, через год — в Glacier Deep Archive, а через несколько лет автоматически удалять.
 
 ### Шаг 8. Статический веб-сайт на базе S3
 
@@ -307,8 +264,6 @@ aws s3 sync ./web/ s3://cc-lab4-web/ --acl public-read
 
 ![Статический сайт работает](l4-screenshots/image-19.png)
 
-
-
 ## Список использованных источников
 
 1. AWS Documentation. *Amazon S3 User Guide* —
@@ -337,9 +292,3 @@ aws s3 sync ./web/ s3://cc-lab4-web/ --acl public-read
 - настройки Lifecycle-правил для автоматического перевода объектов между Storage Class
   по мере их "старения" — это позволяет существенно снизить расходы на хранение
 - развёртывания статического веб-сайта без использования серверов
-
-Ключевой вывод: S3 — это не просто "хранилище файлов", а полноценная платформа
-с гибким управлением доступом, автоматизацией жизненного цикла данных и встроенным
-хостингом статического контента. Разница между объектным, блочным и файловым хранилищем
-ощущается именно на практике: в S3 нет настоящих папок, нет частичной перезаписи файла,
-зато есть версионирование, глобальная доступность и практически неограниченный масштаб.
